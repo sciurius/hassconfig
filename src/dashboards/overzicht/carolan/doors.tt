@@ -8,70 +8,80 @@
        badges = [] %]
 
 [%# Sensor controlled -%]
-[% map = { "driverseat" => "Bestuurder",
-           "passengerseat" => "Passagier",
-           "leftrearseat" => "Links achter"
-           "rightrearseat" => "Rechts achter" } %]
-[% FOREACH seat IN [ "driverseat", "passengerseat", "rightrearseat", "leftrearseat" ]; item = "lock" %]
+[% map = { "driverseat"    => [ "Bestuurder",    "Links",  "Voor" ],
+           "passengerseat" => [ "Passagier",     "Rechts", "Voor" ]
+           "leftrearseat"  => [ "Links achter",  "Links",  "Achter" ],
+           "rightrearseat" => [ "Rechts achter", "Rechts", "Achter" ] } %]
+[% FOREACH seat IN [ "driverseat",    "passengerseat",
+                     "leftrearseat", "rightrearseat"   ]; %]
       - [% WRAPPER mt_card.tt
-                   entity  = "binary_sensor.carolan_" _ seat _ "_" _ item
-                   name    = map.$seat
-                   icon    = "mdi:car-door-lock"
-                   visible = "available"
+                   entity  = "binary_sensor.carolan_" _ seat _ "_door"
+                   name    = map.$seat.2
+                   icon    = "mdi:car-door"
+#                   visible = "available"
                    %]
+        secondary: [% map.$seat.1 %]
         color: >-
-          {{ "green" if is_state(entity,'off') else "red" }}
+          {{ "[% dash.col.green %]" if is_state(entity,'off') else "[% dash.col.red %]" }}
+        features:
+          - type: custom:service-call
+            entries:
+              - type: button
+                entity_id: binary_sensor.carolan_[% seat %]_lock
+                icon: mdi:car-door-lock
+                thumb: tile-icon
+                styles: |-
+                  :host {
+                    --color: white;
+                    --icon-color: {{ "[% dash.col.green %]" if value == "off" else "[% dash.col.red %]" }};
+                  }
+              - type: button
+                entity_id: binary_sensor.carolan_[% seat %]_window
+                icon: mdi:window-closed
+                thumb: tile-icon
+                styles: |-
+                  :host {
+                    --color: white;
+                    --icon-color: {{ "[% dash.col.green %]" if value == "off" else "[% dash.col.red %]" }}; %]
+                  }
+        features_position: inline        
         [% END %]
 
-      - type: horizontal-stack
-        cards:
-[% FOREACH item IN [ "door", "window" ] %]
-        - [% WRAPPER mt_card.tt
-                     entity  = "binary_sensor.carolan_" _ seat _ "_" _ item
-                     visible = "available"
-                     %]
-[%- IF item == 'door' %]
-          icon: mdi:car-door
-[%- ELSIF item == 'window' %]
-          icon: mdi:window-closed[% END %]
-          color: >-
-            {{ "green" if is_state(entity,'off') else "red" }}
-          [% END %]
 [% END %]
-[% END %]
-[% FOREACH seat IN [ "trunk"] %]
-      - [% WRAPPER mt_card.tt
-                   entity  = "binary_sensor.carolan_" _ seat _ "_lock"
-                   name    = "Kofferbak"
-                   icon    = "mdi:car-door-lock"
-                   visible = "available"
-                   %]
-        color: >-
-          {{ "green" if is_state(entity,'off') else "red" }}
-        [% END %]
-
-      - type: horizontal-stack
-        cards:
-        - [% WRAPPER mt_card.tt
-                     entity  = "binary_sensor.carolan_" _ seat
-                     icon    = "mdi:car-door"
-                   visible = "available"
-                   %]
-          color: >-
-            {{ "green" if is_state(entity,'off') else "red" }}
-          [% END %]
-
-        - type: heading
-[% END %]
-
 [% FOREACH seat IN [ "hood" ] %]
       - [% WRAPPER mt_card.tt
                    entity  = "binary_sensor.carolan_" _ seat
                    name    = "Motorkap"
-                   icon    = "mdi:car-door"
-                   visible = "available"
+                   icon    = "mdi:car"
+#                   visible = "available"
                    %]
         color: >-
           {{ "green" if is_state(entity,'off') else "red" }}
         [% END %]
 [% END %]
+[% FOREACH seat IN [ "trunk"] %]
+      - [% WRAPPER mt_card.tt
+                   entity  = "binary_sensor.carolan_" _ seat
+                   name    = "Koffer"
+                   icon    = "mdi:car-back"
+#                   visible = "available"
+                   %]
+        color: >-
+          {{ "green" if is_state(entity,'off') else "red" }}
+        features:
+          - type: custom:service-call
+            entries:
+              - type: button
+                entity_id: binary_sensor.carolan_[% seat %]_lock
+                icon: mdi:car-door-lock
+                thumb: tile-icon
+                styles: |-
+                  :host {
+                    --color: white;
+                    --icon-color: {{ "[% dash.col.green %]" if value == "off" else "[% dash.col.red %]" }};
+                  }
+        features_position: inline        
+        [% END %]
+
+[% END %]
+
