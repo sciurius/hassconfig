@@ -1,5 +1,9 @@
 # Oven                                  -*- hass -*-
 
+# Based on the UNOFFICIAL Electrolux Status integration.
+#
+# The official integration can not set time/duration yet)?
+
 # Entities:
 #
 # sensor.aeg_oven_appliancestate
