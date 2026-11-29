@@ -7,7 +7,7 @@
        navigate = "/lovelace-overzicht/overig"
        badges   = [] %]
 
-      [% FOREACH item IN [ "kelder", "kruipruimte", "zolder", "garage", "achterkamer", "badkamerachterwand" ] %]
+      [% FOREACH item IN [ "kelder", "kruipruimte", "zolder", "garage", "achterkamer" ] %]
       - [% WRAPPER mt_card.tt
                    entity  = "sensor." _  item _ "_temperature"
                    name    = item.ucfirst

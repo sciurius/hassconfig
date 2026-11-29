@@ -41,14 +41,6 @@ views:
                 name: " "
                 icon: mdi:remote
 
-              - entity: button.aeg_oven_executecommand_3
-                name: Start
-                icon: mdi:play
-
-              - entity: button.aeg_oven_executecommand_4
-                name: Stop
-                icon: mdi:stop
-
 #              - entity: sensor.aeg_oven_program
               - entity: select.aeg_oven_program
                 name: Programma
