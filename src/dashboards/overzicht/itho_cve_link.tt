@@ -1,18 +1,20 @@
 # Dashboard: Overzicht -- Badkamer Itho CVE link       -*- hass -*-
 # WARNING: This is a generated file -- DO NOT EDIT
 
-[% device = "itho_cve_s" %]
+[% device = "itho_cve_s";
+   path   = "/config/devices/device/7e30c0a6b30e99d33dc65237a303502c";
+%]
 
 [% INCLUDE section.tt
        name     = "Itho CVE"
        icon     = "fan"
        badges   = []
        columns  = 1
-       navigate = "/config/devices/device/7e30c0a6b30e99d33dc65237a303502c"
+       navigate = path
        %]
 
       - type: shortcut
         tap_action:
           action: navigate
-          navigation_path: /config/devices/device/7e30c0a6b30e99d33dc65237a303502c
+          navigation_path: [% path %]
           vertical: false

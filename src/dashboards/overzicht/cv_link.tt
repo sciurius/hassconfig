@@ -1,0 +1,21 @@
+# Dashboard: Overzicht -- CV link       -*- hass -*-
+# WARNING: This is a generated file -- DO NOT EDIT
+
+[% path   = "/lovelace-cv";
+%]
+
+[% INCLUDE section.tt
+       name     = "CV"
+       icon     = "heating-coil"
+       badges   = []
+       columns  = 1
+       navigate = path
+       %]
+
+      - type: shortcut
+        label: CV
+        icon: mdi:heating-coil
+        tap_action:
+          action: navigate
+          navigation_path: [% path %]
+          vertical: false
