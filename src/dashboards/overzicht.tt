@@ -16,170 +16,126 @@ ELSE;
   sectioncards = "cards";
 END;
 
+BLOCK section;
+  ind = PROCESS get_indent.tt;
+  "title: "; name; "\n";
+  ind; "path: "; name.lower; "\n";
+  ind; "type: sections\n";
+  ind; "max_cols: 3\n";
+  ind; "theme: Classic\n";
+  ind; "sections:\n";
+  "\n";
+  content.replace("^\\n+","");
+END;
+
+BLOCK column;
+  ind = PROCESS get_indent.tt;
+  "type: grid\n";
+  ind; "cards:\n";
+  content.replace("^\\n+","") | indent(2);
+END;
 -%]
 
 title: Overzicht
 views:
 
-  - title: Home
-    path: home
-    type: custom:masonry-layout
-#    type: custom:grid-layout
-    layout:
-      max_cols: 3
-      grid-template-columns: 34% 33% 33%
-#      mediaquery:
-#        [% media_small %]:
-#          grid-template-columns: 100%
-#        [% media_medium %]:
-#          grid-template-columns: 50% 50%
+  - [% WRAPPER section name = "Home" %]
 
-    [% sectioncards %]:
-
-      - type: vertical-stack
-        cards:
-        - !include overzicht/alert_ticker.yaml
-        - !include overzicht/buiten.yaml
-        - !include overzicht/carolan.yaml
-        - !include overzicht/laders.yaml
-        - !include overzicht/overig.yaml
-
-      - type: vertical-stack
-        cards:
-        - !include overzicht/weerstation.yaml
-        - !include overzicht/woonkamer.yaml
-        - !include overzicht/hal.yaml
-        - !include overzicht/keuken.yaml
-        - !include overzicht/bijkeuken.yaml
-        - !include overzicht/slaapkamer.yaml
-        - !include overzicht/badkamer.yaml
-        - !include overzicht/logeerkamer.yaml
-        - !include overzicht/picky_ma.yaml
-        - !include overzicht/picky_lms.yaml
-        - !include overzicht/osmc.yaml
-
-      - type: vertical-stack
-        cards:
-        - !include overzicht/energie.yaml
-        - !include overzicht/energie_balans.yaml
-        - !include overzicht/kantoor.yaml
-        - !include overzicht/media.yaml
-        - !include overzicht/databases.yaml
-        - !include overzicht/computers.yaml
-
-  - title: Home2
-    path: home2
-    type: custom:masonry-layout
-#    type: custom:grid-layout
-    layout:
-      max_cols: 3
-      grid-template-columns: 34% 33% 33%
-#      mediaquery:
-#        [% media_small %]:
-#          grid-template-columns: 100%
-#        [% media_medium %]:
-#          grid-template-columns: 50% 50%
-
-    [% sectioncards %]:
-
-      - type: vertical-stack
-        cards:
-          - !include overzicht/alert_ticker.yaml
-          - !include overzicht/buiten.yaml
-
-      - !include overzicht/weerstation.yaml
-
-      - type: vertical-stack
-        cards:
-        - !include overzicht/woonkamer.yaml
-        - !include overzicht/hal.yaml
-      - type: vertical-stack
-        cards:
-        - !include overzicht/media.yaml
-        - !include overzicht/databases.yaml
-
-      - type: vertical-stack
-        cards:
-        - !include overzicht/energie.yaml
-        - !include overzicht/energie_balans.yaml
-
-      - !include overzicht/kantoor.yaml
-
-      - type: vertical-stack
-        cards:
-        - !include overzicht/keuken.yaml
-        - !include overzicht/bijkeuken.yaml
-#      - !include overzicht/cv.yaml
-
-      - type: vertical-stack
-        cards:
-        - !include overzicht/slaapkamer.yaml
-        - !include overzicht/badkamer.yaml
-        - !include overzicht/logeerkamer.yaml
-
-      - type: vertical-stack
-        cards:
-        - !include overzicht/overig.yaml
-        - !include overzicht/computers.yaml
-
+    - [% WRAPPER column %]
+      - !include overzicht/alert_ticker.yaml
+      - !include overzicht/buiten.yaml
+      - !include overzicht/carolan.yaml
       - !include overzicht/laders.yaml
+      - !include overzicht/overig.yaml
+      [%- END %]
+
+    - [% WRAPPER column %]
+      - !include overzicht/weerstation.yaml
+      - !include overzicht/woonkamer.yaml
+      - !include overzicht/hal.yaml
+      - !include overzicht/keuken.yaml
+      - !include overzicht/bijkeuken.yaml
+      - !include overzicht/slaapkamer.yaml
+      - !include overzicht/badkamer.yaml
+      - !include overzicht/logeerkamer.yaml
       - !include overzicht/picky_ma.yaml
       - !include overzicht/picky_lms.yaml
       - !include overzicht/osmc.yaml
+      [%- END %]
 
-      - !include overzicht/carolan.yaml
+    - [% WRAPPER column %]
+      - !include overzicht/energie.yaml
+      - !include overzicht/energie_balans.yaml
+      - !include overzicht/kantoor.yaml
+      - !include overzicht/media.yaml
+      - !include overzicht/databases.yaml
+      - !include overzicht/computers.yaml
+      [%- END %]
+    [%- END %]
 
-  - title: Woonkamer
-    path: woonkamer
-    [% sectioncards %]:
+  - [% WRAPPER section name = "Woonkamer" %]
+    - [% WRAPPER column %]
       - !include overzicht/woonkamer.yaml
+      [%- END %]
+    - [% WRAPPER column %]
       - !include overzicht/woonkamer_verlichting.yaml
+      [%- END %]
+    - [% WRAPPER column %]
       - !include overzicht/woonkamer_overig.yaml
+      [% END -%]
+    [% END -%]
 
-  - title: Slaapkamer
-    path: slaapkamer
-    [% sectioncards %]:
+  - [% WRAPPER section name = "Slaapkamer" %]
+    - [% WRAPPER column %]
       - !include overzicht/slaapkamer.yaml
+      [% END -%]
+    [% END -%]
     
-  - title: Badkamer
-    path: badkamer
-    [% sectioncards %]:
+  - [% WRAPPER section name = "Badkamer" %]
+    - [% WRAPPER column %]
       - !include overzicht/badkamer.yaml
+      - !include overzicht/itho_cve_link.yaml
+      [%- END %]
+    - [% WRAPPER column %]
       - !include badkamerafzuiging/itho_cve_s.yaml
       - !include badkamerafzuiging/itho-graph.yaml
+      [%- END %]
+    - [% WRAPPER column %]
       - !include badkamer/tap.yaml
-      - type: shortcut
-        tap_action:
-          action: navigate
-          navigation_path: /config/devices/device/7e30c0a6b30e99d33dc65237a303502c
-          vertical: false
+      [% END -%]
+    [% END -%]
 
 #      - !include badkamerverwarming/doorbell.yaml
 
-  - title: Logeerkamer
-    path: logeerkamer
-    [% sectioncards %]:
+  - [% WRAPPER section name = "Logeerkamer" %]
+    - [% WRAPPER column %]
       - !include overzicht/logeerkamer.yaml
+      [% END -%]
+    [% END -%]
 
-  - title: Hal
-    path: hal
-    [% sectioncards %]:
+  - [% WRAPPER section name = "Hal" %]
+    - [% WRAPPER column %]
       - !include overzicht/hal.yaml
+      [%- END %]
+    - [% WRAPPER column %]
       - !include overzicht/traplift.yaml
+      [% END -%]
+    [% END -%]
 
-  - title: Kantoor
-    path: kantoor
-    [% sectioncards %]:
+  - [% WRAPPER section name = "Kantoor" %]
+    - [% WRAPPER column %]
       - !include overzicht/kantoor.yaml
+      [% END -%]
+    [% END -%]
 
-  - title: Keuken
-    path: keuken
-    [% sectioncards %]:
+  - [% WRAPPER section name = "Keuken" %]
+    - [% WRAPPER column %]
       - !include overzicht/keuken.yaml
+      [% END -%]
+    [% END -%]
 
-  - title: Bijkeuken
-    path: bijkeuken
-    [% sectioncards %]:
+  - [% WRAPPER section name = "Bijkeuken" %]
+    - [% WRAPPER column %]
       - !include overzicht/bijkeuken.yaml
       - type: shortcut
         label: CV
@@ -187,72 +143,77 @@ views:
           action: navigate
           navigation_path: /lovelace-cv
         icon: mdi:heating-coil
+      [% END -%]
+    [% END -%]
 
-  - title: Energie
-    path: energie
-    [% sectioncards %]:
+  - [% WRAPPER section name = "Energie" %]
+    - [% WRAPPER column %]
       - type: energy-distribution
         link_dashboard: false
-
       - !include overzicht/energie.yaml
+      [%- END %]
+    - [% WRAPPER column %]
       - !include overzicht/energie_balans.yaml
-
       - !include overzicht/cv.yaml
       - !include overzicht/growatt.yaml
+      [% END -%]
+    [% END -%]
 
-  - title: Auto
-    subview: true
-    path: carolan
-    [% sectioncards %]:
-
-      - type: vertical-stack
-        cards:
-        - !include overzicht/carolan.yaml
-        - !include overzicht/carolan/controls.yaml
+  - [% WRAPPER section name = "Carolan" %]
+    - [% WRAPPER column %]
+      - !include overzicht/carolan.yaml
+      [%- END %]
+    - [% WRAPPER column %]
+      - !include overzicht/carolan/controls.yaml
 #      - !include overzicht/carolan/status.yaml
+      [%- END %]
+    - [% WRAPPER column %]
       - !include overzicht/carolan/doors.yaml
+      [% END -%]
+    [% END -%]
 
-  - title: Buiten
-    path: buiten
-    [% sectioncards %]:
-
-      - !include bresser51/compass.yaml
+  - [% WRAPPER section name = "Buiten" %]
+    - [% WRAPPER column %]
       - !include overzicht/buiten.yaml
       - !include overzicht/twilight.yaml
-
+      [%- END %]
+    - [% WRAPPER column %]
       - !include overzicht/weerstation.yaml
-
-      - !include overzicht/airquality.yaml
-
       - type: custom:sun-card
         timeFormat: '24h'
         language: nl
+      [%- END %]
+    - [% WRAPPER column %]
+      - !include overzicht/airquality.yaml
+      [% END -%]
+    [% END -%]
 
-  - title: Overig
-    path: overig
-    [% sectioncards %]:
+  - [% WRAPPER section name = "Overig" %]
+    - [% WRAPPER column %]
       - !include overzicht/overig.yaml
-
-  - title: Computers
-    path: computers
-    [% sectioncards %]:
-      - !include overzicht/databases.yaml
-      - !include overzicht/computers.yaml
+      [%- END %]
+    - [% WRAPPER column %]
       - !include overzicht/laders.yaml
+      [% END -%]
+    [% END -%]
+
+  - [% WRAPPER section name = "Computers" %]
+    - [% WRAPPER column %]
+      - !include overzicht/databases.yaml
+      [%- END %]
+    - [% WRAPPER column %]
+      - !include overzicht/computers.yaml
+      [%- END %]
+    - [% WRAPPER column %]
       - !include overzicht/picky_ma.yaml
       - !include overzicht/picky_lms.yaml
       - !include overzicht/osmc.yaml
+      [% END -%]
+    [% END -%]
 
-  - title: Alerts
-    path: alerts
-    [% sectioncards %]:
+  - [% WRAPPER section name = "Alerts" %]
+    - [% WRAPPER column %]
       - !include overzicht/alerts.yaml
-
-  - title: Testing
-    path: testing
-    [% sectioncards %]:
-      - !include overzicht/test1.yaml
-      - !include overzicht/test3.yaml
-      - !include overzicht/test3.yaml
-      - !include overzicht/test1.yaml
+      [% END -%]
+    [% END -%]
 
