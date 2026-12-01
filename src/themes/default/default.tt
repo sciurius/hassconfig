@@ -67,6 +67,7 @@ Classic:
   state-update-color: [% Green %]
   state-update-installing-color: [% Orange %]
   state-vacuum-color: [% Teal %]
+  ha-view-sections-column-gap: 7px
   modes:
     light:
       state-default-color: [% BlueGrey %]
