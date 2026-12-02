@@ -1,8 +1,6 @@
 # Dashboard: Overzicht -- Badkamer       -*- hass -*-
 # WARNING: This is a generated file -- DO NOT EDIT
 
-[% PROCESS colours.tt -%]
-
 [% device = "itho_cve_s" %]
 
 [% INCLUDE section.tt

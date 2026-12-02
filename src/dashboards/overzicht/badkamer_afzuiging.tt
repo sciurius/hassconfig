@@ -1,0 +1,116 @@
+# Dashboard - Badkamerafzuiging - itho          -*- hass -*-
+
+[% device = "itho_cve_s" %]
+
+[% INCLUDE section.tt
+       name     = "Afzuiging"
+       icon     = "fan"
+       columns  = 1
+       badges   = []
+       navigate = "/config/devices/device/7e30c0a6b30e99d33dc65237a303502c"
+       %]
+
+      - [% WRAPPER mt_card.tt
+                   entity = "switch.afzuiging"
+                   name   = "Master"
+                   icon   = "mdi:fan-off"
+                   %]
+        secondary: >-
+          Dagverbruik {{ states("sensor.afzuiging_energy_today") | round(2) }} kWh
+        color: >-
+          var(--state-{{ '' if is_state('switch.afzuiging','on') else 'in' }}active-color)
+        features:
+          - type: toggle
+        features_position: inline
+        [% END -%]
+
+      - [% WRAPPER tile_card.tt
+                   entity = "fan." _ device
+                   name   = "CVE-S"
+                   %]
+        features:
+          - type: toggle
+        features_position: inline
+        [% END -%]
+
+      - [% WRAPPER mt_card.tt
+                   entity = "sensor." _ device _ "_fan_speed"
+                   name   = "Afzuiging"
+                   icon   = "mdi:fan"
+                   color  = dash.col.default
+        %]
+        secondary: >-
+          Instelling {{ states("sensor.[% device %]_fan_setpoint") }} rpm
+        tap_action:
+          action: none
+        icon_tap_action:
+          action: none
+        features:
+          - type: custom:service-call
+            entries:
+              - type: button
+                entity_id: sensor.[% device %]_fan_info
+                label: '{{ value }}'
+              - type: button
+                entity_id: sensor.[% device %]_fan_speed
+                label: '{{ value }} rpm'
+        features_position: inline
+        [% END -%]
+
+      - [% WRAPPER temphum_tile.tt
+                   entity    = "sensor." _ device _ "_temperature"
+                   name      = "Temperatuur"
+                   icon      = "mdi:thermometer"
+                   secondary = "CVE-S"
+                   %]
+        [% END -%]
+
+      - [% WRAPPER temphum_tile.tt
+                   entity    = "sensor.badkamer_temperature"
+                   name      = "Temperatuur"
+                   icon      = "mdi:thermometer"
+                   secondary = "Badkamer"
+                   %]
+        [% END -%]
+
+      - [% WRAPPER tile_card.tt
+                   entity = "input_boolean." _ device _ "_humidity_sensor"
+                   name   = "Vochtsensor"
+                   %]
+        features:
+          - type: toggle
+        features_position: inline
+        [% END -%]
+
+      - type: conditional
+        conditions:
+          - entity: input_boolean.[% device %]_humidity_sensor
+            state: "on"
+        card:
+          [% WRAPPER tile_card.tt
+                     name   = "Vochtdrempel"
+                     entity = "input_number." _ device _ "_humidity_threshold"
+                     icon   = "mdi:ray-vertex"
+                     %]
+          features:
+            - style: slider
+              type: numeric-input
+          features_position: inline
+          [% END -%]
+
+      - [% WRAPPER tile_card.tt
+                   name = "Speed"
+                   entity = "number." _ device _ "_fan_demand"
+                   %]
+        features:
+          - style: slider
+            type: numeric-input
+        features_position: inline
+        [% END -%]
+
+      - [% WRAPPER tile_card.tt
+                   entity  = "sensor." _ device _ "_add_on_timer_remaining"
+                   name    = "Fan Timer"
+                   visible = ">0"
+                   %]
+        [% END -%]

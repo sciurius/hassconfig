@@ -1,0 +1,28 @@
+[%
+
+# For temphum mushroom template + custom features cards.
+
+DEFAULT entity_h = entity.replace("_temperature","_humidity");
+DEFAULT color = dash.col.default;
+DEFAULT secondary = "";
+
+WRAPPER mt_card.tt
+	entity = entity
+        color = color
+	%]
+        secondary: [% secondary %]
+        tap_action:
+          action: none
+        icon_tap_action:
+          action: none
+        features:
+          - type: custom:service-call
+            entries:
+              - type: button
+                entity_id: [% entity %]
+                label: '{{ value | round(1) }} °C'
+              - type: button
+                entity_id: [% entity_h %]
+                label: '{{ value | round(0) }} %'
+        features_position: inline
+        [% END %]

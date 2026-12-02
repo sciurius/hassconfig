@@ -3,8 +3,11 @@
 
 [%-
 
+# The term 'section' is heavily overused and abused.
+
 BLOCK section;
-  ind = PROCESS get_indent.tt;
+  DEFAULT columns = [];
+  ind = PROCESS get_indent.tt indent = indent;
   "title: "; name; "\n";
   ind; "path: "; name.lower; "\n";
   ind; "type: sections\n";
@@ -12,12 +15,18 @@ BLOCK section;
   ind; "theme: Classic\n";
   ind; "sections:\n";
   "\n";
-  content.replace("^\\n+","");
+  FOR column IN columns;
+    ind; "- "; INCLUDE column cards = column indent = ind.length + 2; "\n";
+  END;
+  IF content.defined && content.length > 0;
+    content.replace("^\\n+","");
+  END;
 END;
 
 BLOCK column;
   DEFAULT cards = [];
-  ind = PROCESS get_indent.tt indent = 6;
+  DEFAULT indent = 6;
+  ind = PROCESS get_indent.tt indent = indent;
   "type: grid\n";
   ind; "cards:\n";
   FOR card IN cards;
@@ -34,60 +43,64 @@ END;
 title: Overzicht
 views:
 
-  - [% WRAPPER section name = "Home" %]
-
-    - [% INCLUDE column
-         cards = [ "alert_ticker", "buiten", "carolan", "laders", "overig" ] %]
-
-    - [% INCLUDE column
-         cards = [ "weerstation", "woonkamer", "hal",
-                   "keuken", "bijkeuken",
-                   "slaapkamer", "badkamer", "logeerkamer",
-                   "picky_ma", "picky_lms", "osmc" ] %]
-
-    - [% INCLUDE column
-         cards = [ "energie", "energie_balans",
-                   "kantoor", "media", "databases", "computers" ] %]
-    [%- END %]
-
-  - [% WRAPPER section name = "Woonkamer" %]
-    - [% INCLUDE column cards = [ "woonkamer" ] %]
-    - [% INCLUDE column cards = [ "woonkamer_verlichting" ] %]
-    - [% INCLUDE column cards = [ "woonkamer_overig" ] %]
+  - [% WRAPPER section name = "Home"
+               columns = [ [ "alert_ticker", "buiten", "carolan",
+                             "laders", "overig" ],
+                           [ "weerstation", "woonkamer", "hal",
+                             "keuken", "bijkeuken",
+                             "slaapkamer", "badkamer", "logeerkamer",
+                             "picky_ma", "picky_lms", "osmc" ],
+                           [ "energie", "energie_balans",
+                             "kantoor", "media", "databases", "computers" ] ]
+               %]
     [% END -%]
 
-  - [% WRAPPER section name = "Slaapkamer" %]
-    - [% INCLUDE column cards = [ "slaapkamer" ] %]
+  - [% WRAPPER section name = "Woonkamer"
+               columns = [ [ "woonkamer" ],
+                           [ "woonkamer_verlichting" ],
+                           [ "woonkamer_overig" ] ]
+               %]
+    [% END -%]
+
+  - [% WRAPPER section name = "Slaapkamer"
+               columns = [ [ "slaapkamer" ] ]
+               %]
     [% END -%]
     
-  - [% WRAPPER section name = "Badkamer" %]
-    - [% INCLUDE column cards = [ "badkamer", "itho_cve_link" ] %]
-    - [% INCLUDE column cards = [ "badkamerafzuiging/itho_cve_s",
-                                  "badkamerafzuiging/itho-graph" ] %]
-    - [% INCLUDE column cards = [ "badkamer/tap" ] %]
+  - [% WRAPPER section name = "Badkamer"
+               columns = [ [ "badkamer" ],
+                           [ "badkamer_afzuiging",
+                             "badkamer_afzuiging_graph" ],
+                           [ "badkamer_tap" ] ]
+               %]
     [% END -%]
 
 #      - !include badkamerverwarming/doorbell.yaml
 
-  - [% WRAPPER section name = "Logeerkamer" %]
-    - [% INCLUDE column cards = [ "logeerkamer" ] %]
+  - [% WRAPPER section name = "Logeerkamer"
+               columns = [ [ "logeerkamer" ] ]
+               %]
     [% END -%]
 
-  - [% WRAPPER section name = "Hal" %]
-    - [% INCLUDE column cards = [ "hal" ] %]
-    - [% INCLUDE column cards = [ "traplift" ] %]
+  - [% WRAPPER section name = "Hal"
+               columns = [ [ "hal" ],
+                           [ "traplift" ] ]
+               %]
     [% END -%]
 
-  - [% WRAPPER section name = "Kantoor" %]
-    - [% INCLUDE column cards = [ "kantoor" ] %]
+  - [% WRAPPER section name = "Kantoor"
+               columns = [ [ "kantoor" ] ]
+               %]
     [% END -%]
 
-  - [% WRAPPER section name = "Keuken" %]
-    - [% INCLUDE column cards = [ "keuken" ] %]
+  - [% WRAPPER section name = "Keuken"
+               columns = [ [ "keuken" ] ]
+               %]
     [% END -%]
 
-  - [% WRAPPER section name = "Bijkeuken" %]
-    - [% INCLUDE column cards = [ "bijkeuken", "cv_link" ] %]
+  - [% WRAPPER section name = "Bijkeuken"
+               columns = [ [ "bijkeuken", "cv_link" ] ]
+               %]
     [% END -%]
 
   - [% WRAPPER section name = "Energie" %]
@@ -100,35 +113,35 @@ views:
          cards = [ "energie_balans", "cv", "growatt" ] %]
     [% END -%]
 
-  - [% WRAPPER section name = "Carolan" %]
-    - [% INCLUDE column cards = [ "carolan" ] %]
-    - [% INCLUDE column cards = [ "overzicht/carolan/controls" ] %]
-    - [% INCLUDE column cards = [ "overzicht/carolan/doors" ] %]
+  - [% WRAPPER section name = "Carolan"
+               columns = [ [ "carolan" ],
+                           [ "overzicht/carolan/controls" ],
+                           [ "overzicht/carolan/doors" ] ]
+               %]
     [% END -%]
 
-  - [% WRAPPER section name = "Buiten" %]
-    - [% INCLUDE column cards = [ "buiten", "twilight" ] %]
-    - [% WRAPPER column cards = [ "weerstation" ] %]
-      - type: custom:sun-card
-        timeFormat: '24h'
-        language: nl
-      [%- END %]
-    - [% INCLUDE column cards = [ "airquality" ] %]
+  - [% WRAPPER section name = "Buiten"
+               columns = [ [ "buiten", "twilight" ],
+                           [ "weerstation", "sun" ],
+                           [ "airquality" ] ]
+                %]
     [% END -%]
 
-  - [% WRAPPER section name = "Overig" %]
-    - [% INCLUDE column cards = [ "overig" ] %]
-    - [% INCLUDE column cards = [ "laders" ] %]
+  - [% WRAPPER section name = "Overig"
+               columns = [ [ "overig" ],
+                           [ "laders" ] ],
+                %]
     [% END -%]
 
-  - [% WRAPPER section name = "Computers" %]
-    - [% INCLUDE column cards = [ "databases" ] %]
-    - [% INCLUDE column cards = [ "computers" ] %]
-    - [% INCLUDE column
-         cards = [ "picky_ma", "picky_lms", "osmc" ] %]
+  - [% WRAPPER section name = "Computers"
+               columns = [ [ "databases" ],
+                           [ "computers" ],
+                           [ "picky_ma", "picky_lms", "osmc" ] ]
+               %]
     [% END -%]
 
-  - [% WRAPPER section name = "Alerts" %]
-    - [% INCLUDE column cards = [ "alerts" ] %]
+  - [% WRAPPER section name = "Alerts"
+               columns = [ [ "alerts" ] ]
+               %]
     [% END -%]
 

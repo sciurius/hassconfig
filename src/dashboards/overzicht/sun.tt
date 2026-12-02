@@ -1,0 +1,13 @@
+# Dashboard: Overzicht -- Sun       -*- hass -*-
+# WARNING: This is a generated file -- DO NOT EDIT
+
+[% INCLUDE section.tt
+       name     = "Sun"
+       icon     = "sun-angle"
+       badges   = []
+       columns  = 1
+       %]
+
+      - type: custom:sun-card
+        timeFormat: '24h'
+        language: nl

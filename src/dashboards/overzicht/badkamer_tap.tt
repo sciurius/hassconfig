@@ -1,0 +1,30 @@
+# Dashboard: Overzicht -- badkamer_tap       -*- hass -*-
+# WARNING: This is a generated file -- DO NOT EDIT
+
+[% total = "sensor.tap_water_total" -%]
+[% INCLUDE section.tt
+       name     = "Warm water"
+       icon     = "water-pump"
+       badges   = []
+       columns  = 1
+       %]
+
+      - type: statistics-graph
+        chart_type: bar
+        period: day
+        entities:
+          - [% total %]
+        stat_types:
+          - change
+        days_to_show: 7
+        hide_legend: true
+
+      - type: statistics-graph
+        chart_type: bar
+        period: hour
+        entities:
+          - [% total %]
+        stat_types:
+          - change
+        days_to_show: 1
+        hide_legend: true

@@ -39,12 +39,12 @@
         show_needle_label: false
         needle_label_position: below
         segments:
+          - value: -0.99
+            color: red
           - value: 0
             color: orange
-            label: Charge
           - value: 1
             color: "#00c000"
-            label: Discharge
         smooth_gradients: true
         show_segment_labels: false
         segment_label_position: below
