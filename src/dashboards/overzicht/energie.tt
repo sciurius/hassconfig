@@ -12,15 +12,6 @@
    navigate = "/lovelace-overzicht/energie"
    %]
 
-#      - type: custom:mushroom-template-card
-#        entity: sensor.energie_balans
-#        icon: mdi:lightning-bolt
-#        primary: Balans
-#        secondary: "{{ states('sensor.energie_balans')|round(3) }} kW"
-#        color: >-
-#          {{ "[% dash.col.green %]" if (states('sensor.energie_balans')|float)>0.2 else
-#             "[% dash.col.yellow %]" if (states('sensor.energie_balans')|float)>0 else "none" }}
-       
       - [% WRAPPER hg_card.tt
                    name   = "Balans"
                    entity = "sensor.energie_balans"
@@ -120,56 +111,77 @@
         [% END %]
 
       # ECOFlow cloud based integration.
-      - [% WRAPPER mt_card.tt
-                   name   = "Batterij"
-                   entity = "sensor.ecoflow_stream_ac_5000_battery_soc" %]
-        color: >-
-          {% if is_state('number.ecoflow_stream_ac_5000_max_grid_input_power','0') %} [% dash.col.inactive %]
-          {% elif states(entity)|int >= 40 %} [% dash.col.green %]
-          {% elif states(entity)|int >= 30 %} orange
-          {% else                         %} red
-          {% endif %}
-        icon: >-
-          {% set charging = "-charging" if states('sensor.ecoflow_stream_ac_5000_battery_charge_power')|int > 0 else "" %}
-          {% set lvl = ((states(entity)|int) / 10 ) | int %}
-          {% if lvl >= 10 %}
-          mdi:battery{{ charging }}
-          {% elif lvl > 0 %}
-          mdi:battery{{ charging }}-{{ lvl }}0
-          {% else %}
-          mdi:battery{{ charging }}-outline
-          {% endif %}
-        secondary: >-
-          {{ states(entity) }}%
-          {{ "SelfPowered" if is_state('sensor.ecoflow_stream_ac_5000_work_mode','self_powered') else "Custom" }}
-        hold_action:
-          action: perform-action
-          perform_action: script.turn_on
-          target:
-            entity_id: script.ecoflow_switch_toggle
-          
-        [% END %]
+      - type: conditional
+        conditions:
+          - condition: state
+            entity: sensor.ecoflow_stream_ac_5000_battery_soc
+            state_not:
+              - unavailable
+              - unknown
+        card:
+          [% WRAPPER mt_card.tt
+                     name   = "Batterij"
+                     entity = "sensor.ecoflow_stream_ac_5000_battery_soc" %]
+          color: >-
+            {% if is_state('number.ecoflow_stream_ac_5000_max_grid_input_power','0') %} [% dash.col.inactive %]
+            {% elif states(entity)|int >= 40 %} [% dash.col.green %]
+            {% elif states(entity)|int >= 30 %} orange
+            {% else                         %} red
+            {% endif %}
+          icon: >-
+            {% set charging = "-charging" if states('sensor.ecoflow_stream_ac_5000_battery_charge_power')|int > 0 else "" %}
+            {% set lvl = ((states(entity)|int) / 10 ) | int %}
+            {% if lvl >= 10 %}
+            mdi:battery{{ charging }}
+            {% elif lvl > 0 %}
+            mdi:battery{{ charging }}-{{ lvl }}0
+            {% else %}
+            mdi:battery{{ charging }}-outline
+            {% endif %}
+          secondary: >-
+            {{ states(entity) }}%
+            {{ "SelfPowered" if is_state('sensor.ecoflow_stream_ac_5000_work_mode','self_powered') else "Custom" }}
+          hold_action:
+            action: perform-action
+            perform_action: script.turn_on
+            target:
+              entity_id: script.ecoflow_switch_toggle
+
+          [% END %]
 
       # ECOFlow BLE (local) integration.
-      - [% WRAPPER mt_card.tt
-                   name   = "Batterij"
-                   entity = "sensor.stream_ac_5000_0538_main_battery_level" %]
-        color: >-
-          {% if   states(entity)|int >= 40 %} [% dash.col.green %]
-          {% elif states(entity)|int >= 30 %} orange
-          {% else                         %} red
-          {% endif %}
-        icon: >-
-          {% set charging = "-charging" if states('sensor.ecoflow_stream_ac_5000_battery_charge_power')|int > 0 else "" %}
-          {% set lvl = ((states(entity)|int) / 10 ) | int %}
-          {% if lvl >= 10 %}
-          mdi:battery{{ charging }}
-          {% elif lvl > 0 %}
-          mdi:battery{{ charging }}-{{ lvl }}0
-          {% else %}
-          mdi:battery{{ charging }}-outline
-          {% endif %}
-        secondary: >-
-          {{ states(entity) }}%
-          {{ "Custom" if is_state('select.pack_stream_5000_pack_mode','timer_task') else "SelfPowered" }}
-        [% END %]
+      - type: conditional
+        conditions:
+          - condition: state
+            entity: sensor.ecoflow_stream_ac_5000_battery_soc
+            state:
+              - unavailable
+              - unknown
+          - condition: state
+            entity: sensor.stream_ac_5000_0538_main_battery_level
+            state_not:
+              - unavailable
+              - unknown
+        card:
+          [% WRAPPER mt_card.tt
+                     name   = "Batterij BLE"
+                     entity = "sensor.stream_ac_5000_0538_main_battery_level" %]
+          color: >-
+            {% if   states(entity)|int >= 40 %} [% dash.col.green %]
+            {% elif states(entity)|int >= 30 %} orange
+            {% else                         %} red
+            {% endif %}
+          icon: >-
+            {% set charging = "-charging" if states('sensor.ecoflow_stream_ac_5000_battery_charge_power')|int > 0 else "" %}
+            {% set lvl = ((states(entity)|int) / 10 ) | int %}
+            {% if lvl >= 10 %}
+            mdi:battery{{ charging }}
+            {% elif lvl > 0 %}
+            mdi:battery{{ charging }}-{{ lvl }}0
+            {% else %}
+            mdi:battery{{ charging }}-outline
+            {% endif %}
+          secondary: >-
+            {{ states(entity) }}%
+            {{ "Custom" if is_state('select.pack_stream_5000_pack_mode','timer_task') else "SelfPowered" }}
+          [% END %]
