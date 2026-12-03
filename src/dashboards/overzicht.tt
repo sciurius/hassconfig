@@ -103,7 +103,7 @@ views:
     [% END -%]
 
   - [% WRAPPER section name = "Bijkeuken"
-               columns = [ [ "bijkeuken", "cv_link" ] ]
+               columns = [ [ "bijkeuken" ], [ "cv" ] ]
                %]
     [% END -%]
 
@@ -114,7 +114,7 @@ views:
       - !include [% droot %]/energie.yaml
       [%- END %]
     - [% INCLUDE column
-         cards = [ "energie_balans", "cv", "growatt" ] %]
+         cards = [ "energie_balans", "growatt" ] %]
     [% END -%]
 
   - [% WRAPPER section name = "Carolan"

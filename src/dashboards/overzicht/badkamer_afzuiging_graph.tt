@@ -4,6 +4,7 @@
 INCLUDE section.tt
        name     = "Afzuiging (4 uur)"
        icon     = "fan"
+       entity   = "badkamer"
        badges   = []
        columns  = 1
        %]

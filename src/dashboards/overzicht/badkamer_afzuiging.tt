@@ -5,6 +5,7 @@
 [% INCLUDE section.tt
        name     = "Afzuiging"
        icon     = "fan"
+       entity   = "badkamer"
        columns  = 1
        badges   = []
        navigate = "/config/devices/device/7e30c0a6b30e99d33dc65237a303502c"

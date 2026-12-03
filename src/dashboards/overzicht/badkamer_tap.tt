@@ -5,6 +5,7 @@
 [% INCLUDE section.tt
        name     = "Warm water"
        icon     = "water-pump"
+       entity   = "badkamer"
        badges   = []
        columns  = 1
        %]

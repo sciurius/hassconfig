@@ -11,6 +11,7 @@ boiler = "exsboiler"
 [% INCLUDE section.tt
    name     = "Energie Overschot"
    icon     = "lightning-bolt"
+   entity   = "energie"
    badges   = [ "overschot", "auto" ]
    overschot_entity = "sensor.energie_overschot"
    auto_entity = "automation.energiebalans"

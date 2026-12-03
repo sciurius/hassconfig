@@ -6,6 +6,7 @@
        icon     = "elevator-passenger-outline"
        badges   = []
        columns  = 1
+       entity   = "hal"
        navigate = "/lovelace-overzicht/traplift" %]
 
       - [% WRAPPER mt_card.tt

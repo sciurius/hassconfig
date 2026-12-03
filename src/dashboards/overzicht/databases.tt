@@ -4,9 +4,9 @@
 [% INCLUDE section.tt
        name     = "Databases"
        icon     = "database"
+       entity   = "computers"
        navigate = "/lovelace-overzicht/computers"
        badges   = []
-       color    = "lavender"
        %]
 
 [% FOR db IN [ 'Phoenix', 'MAss', 'Srv4', 'Srv5' ] %]

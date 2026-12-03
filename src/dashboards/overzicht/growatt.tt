@@ -4,6 +4,7 @@
 [% INCLUDE section.tt
    name     = "Omvormer"
    icon     = "solar-power"
+   entity   = "energie"
    badges   = [ "temperature" ]
    temperature_entity = "sensor.growatt_temperature"
    navigate = "/lovelace-growatt"

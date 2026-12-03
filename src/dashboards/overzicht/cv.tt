@@ -4,10 +4,11 @@
 [% INCLUDE section.tt
        name       = "CV"
        icon       = "heating-coil"
+       entity     = "bijkeuken"
        badges     = [ "temperature", "current" ]
        temperature_entity = "sensor.boiler_dhw_set_temperature"
        current_entity     = "sensor.boiler_current_flow_temperature"
-       navigate   = "/lovelace-overzicht/cv" %]
+       navigate   = "/lovelace-cv/0" %]
 
       - [% WRAPPER mt_card.tt
                    entity  = "binary_sensor.boiler_heating_active"

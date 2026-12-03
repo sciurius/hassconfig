@@ -5,7 +5,7 @@
        name     = "Media"
        icon     = "disc-player"
        badges   = []
-       color    = "lavender"
+       entity   = "computers"
        navigate = "/lovelace-overzicht/media" %]
 
       - [% WRAPPER mt_card.tt
