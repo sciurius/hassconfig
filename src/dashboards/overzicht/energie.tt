@@ -91,24 +91,35 @@
                    entity = "sensor.dsmr_day_consumption_gas" %]
         [% END %]
 
-      - [% WRAPPER mt_card.tt
-                   icon   = "mdi:solar-power"
-                   entity = "sensor.energy_generated" %]
-        primary: >-
-          {% if states('sensor.power_generated')|int > 0 %}
-          Zon {{ states('sensor.power_generated')|int }} W
-          {% else %}
-          Zon
-          {% endif %}
-        color: >-
-          {% if states('sensor.power_generated')|int > 10 %}
-          [% dash.col.active %]
-          {% else %}
-          [% dash.col.default %]
-          {% endif %}
-        secondary: >-
-          {{ (states('sensor.energy_generated'))|int / 1000 }} kWh
-        [% END %]
+      - type: conditional
+        conditions:
+          - condition: or
+            conditions:
+              - condition: numeric_state
+                entity: sensor.power_generated
+                above: 0
+              - condition: numeric_state
+                entity: sensor.energy_generated
+                above: 0
+        card:
+          [% WRAPPER mt_card.tt
+                     icon   = "mdi:solar-power"
+                     entity = "sensor.energy_generated" %]
+          primary: >-
+            {% if states('sensor.power_generated')|int > 0 %}
+            Zon {{ states('sensor.power_generated')|int }} W
+            {% else %}
+            Zon
+            {% endif %}
+          color: >-
+            {% if states('sensor.power_generated')|int > 10 %}
+            [% dash.col.active %]
+            {% else %}
+            [% dash.col.default %]
+            {% endif %}
+          secondary: >-
+            {{ (states('sensor.energy_generated'))|int / 1000 }} kWh
+          [% END %]
 
       # ECOFlow cloud based integration.
       - type: conditional
