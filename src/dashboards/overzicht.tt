@@ -3,6 +3,8 @@
 
 [%-
 
+droot = "overzicht";
+
 # The term 'section' is heavily overused and abused.
 
 BLOCK section;
@@ -31,7 +33,7 @@ BLOCK column;
   ind; "cards:\n";
   FOR card IN cards;
     ind; "  - !include ";
-    IF !card.search("/"); "overzicht/"; END;
+    IF !card.search("/"); droot _ "/"; END;
     card; ".yaml\n";
   END;
   IF content.defined && content.length > 0;
@@ -107,7 +109,7 @@ views:
     - [% WRAPPER column %]
       - type: energy-distribution
         link_dashboard: false
-      - !include overzicht/energie.yaml
+      - !include [% droot %]/energie.yaml
       [%- END %]
     - [% INCLUDE column
          cards = [ "energie_balans", "cv", "growatt" ] %]
@@ -115,8 +117,8 @@ views:
 
   - [% WRAPPER section name = "Carolan"
                columns = [ [ "carolan" ],
-                           [ "overzicht/carolan/controls" ],
-                           [ "overzicht/carolan/doors" ] ]
+                           [ "carolan_controls" ],
+                           [ "carolan_doors" ] ]
                %]
     [% END -%]
 
