@@ -62,13 +62,15 @@
           state: "Running"
         card:
           [% WRAPPER mt_card.tt
-                     entity = "sensor.aeg_oven_targettemperature"
-                     name = "Oven"
-                     icon = "mdi:thermostat"
+                     entity = "number.aeg_oven_targettemperaturec"
+                     icon   = "mdi:thermometer"
+                     color  = "orange"
                      %]
-          color: red
-          secondary: "{{ states('sensor.aeg_oven_displaytemperature') }} / {{ states('sensor.aeg_oven_targettemperature')|int }} °C"
-          [% END %]
+          primary: >-
+            Oven {{ states("sensor.aeg_oven_displaytemperature") }} °C
+          secondary: >-
+            Instelling {{ states("sensor.aeg_oven_targettemperature") }} °C
+          [% END -%]
 
       - [% WRAPPER tile_card.tt
                    entity = "sensor.aeg_oven_starttime"

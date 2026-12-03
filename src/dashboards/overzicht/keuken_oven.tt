@@ -1,0 +1,84 @@
+# Dashboard: Overzicht -- Keuken Oven      -*- hass -*-
+# WARNING: This is a generated file -- DO NOT EDIT
+
+[% device = "aeg_oven" %]
+[% INCLUDE section.tt
+       name     = "Oven"
+       icon     = "toaster-oven"
+       badges   = [ "power", "energy" ]
+       power_entity = "sensor.oven_energy_power"
+       energy_entity = "sensor.oven_energy_today"
+       navigate = "/config/devices/device/8c82a2366a9ba4a065d136445c3f17f3"
+       %]
+
+      - [% WRAPPER tile_card.tt
+                   entity = "sensor." _ device _ "_connectivitystate"
+                   name   = "Wi-Fi"
+                   %]
+        [% END -%]
+
+      - [% WRAPPER tile_card.tt
+                   entity = "sensor." _ device _ "_appliancestate"
+                   name   = "Status"
+                   %]
+        [% END -%]
+
+      - [% WRAPPER tile_card.tt
+                   entity = "binary_sensor." _ device _ "_doorstate"
+                   name   = "Deur"
+                   %]
+        [% END -%]
+
+      - [% WRAPPER tile_card.tt
+                   entity = "switch." _ device _ "_cavitylight"
+                   name   = "Lampje"
+                   icon   = "mdi:lightbulb-outline"
+                   %]
+        [% END -%]
+
+      - [% WRAPPER tile_card.tt
+                   entity = "sensor." _ device _ "_remotecontrol"
+                   name   = "Control"
+                   %]
+        [% END -%]
+
+      - [% WRAPPER tile_card.tt
+                   entity = "select." _ device _ "_program"
+                   name   = "Programma"
+                   %]
+        [% END -%]
+
+      - [% WRAPPER mt_card.tt
+                   entity = "number." _ device _ "_targettemperaturec"
+                   icon   = "mdi:thermometer"
+                   color  = dash.col.default
+                   %]
+        primary: >-
+          {% if is_state("sensor.[% device %]_appliancestate","Running") %}
+          Temperatuur {{ states("sensor.[% device %]_displaytemperature") }} °C
+          {% else %}
+          Temperatuur
+          {% endif %}
+        secondary: >-
+          Instelling {{ states("sensor.[% device %]_targettemperature") }} °C
+        [% END -%]
+
+      - [% WRAPPER tile_card.tt
+                   entity = "number." _ device _ "_starttime"
+                   name   = "Start over"
+                   %]
+        [% END -%]
+
+      - [% WRAPPER tile_card.tt
+                   entity = "number." _ device _ "_targetduration_minutes"
+                   name   = "Ingestelde tijd"
+                   %]
+        [% END -%]
+
+      - [% WRAPPER tile_card.tt
+                   entity  = "sensor." _ device _ "_runningtime"
+                   name    = "In bedrijf"
+                   visible = ">0"
+                   %]
+        [% END -%]
+

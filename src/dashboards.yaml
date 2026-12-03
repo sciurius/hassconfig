@@ -70,13 +70,6 @@ lovelace-growatt:
   show_in_sidebar: false
   filename: dashboards/growatt.yaml
   
-lovelace-oven:
-  mode: yaml
-  title: Oven
-  icon: mdi:toaster-oven
-  show_in_sidebar: false
-  filename: dashboards/oven.yaml
-  
 lovelace-smotty:
   mode: yaml
   title: Smotty
