@@ -106,10 +106,11 @@
                      icon   = "mdi:solar-power"
                      entity = "sensor.energy_generated" %]
           primary: >-
-            {% if states('sensor.power_generated')|int > 0 %}
-            Zon {{ states('sensor.power_generated')|int }} W
-            {% else %}
             Zon
+            {% if states('sensor.power_generated')|int > 1000 %}
+            {{  ( states('sensor.power_generated')|int / 1000 ) | round(1) }} kW
+            {% elif states('sensor.power_generated')|int > 0 %}
+            {{ states('sensor.power_generated')|int }} W
             {% endif %}
           color: >-
             {% if states('sensor.power_generated')|int > 10 %}
