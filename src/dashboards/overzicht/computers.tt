@@ -40,9 +40,6 @@
       - [% INCLUDE sys1 name = "HASS"    sensor = "t520_cpu"     limit = 56 %]
       - [% INCLUDE sys1 name = "MacCho"  sensor = "systems_maccho" %]
 
-      # Only shown on the hAXX system.
-      - [% INCLUDE sys1 name = "HAXX"    sensor = "rpi_cpu" %]
-
       - [% WRAPPER mt_card.tt
                    entity  = "sensor.ups_pico_battery_level"
                    name    = "UPS Srv1"

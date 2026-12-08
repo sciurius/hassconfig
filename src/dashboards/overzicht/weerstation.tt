@@ -10,7 +10,7 @@
 
 [% INCLUDE section.tt
        name     = "Weerstation"
-       icon     = "countertop"
+       icon     = "weather-partly-rainy"
        entity   = device
        navigate = "/lovelace-" _ device %]
 

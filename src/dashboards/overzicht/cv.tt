@@ -71,7 +71,8 @@
             entity_id: number.thermostat_hc1_party
         [% END %]
 
-[% FOREACH i IN [ "party" "pause" ] %]
+# We have party, but not pause.
+[% FOREACH i IN [ "party" ] %]
       - [% WRAPPER mt_card.tt
                    entity  = "sensor.thermostat_" _ i _ "_time"
                    name    = i.ucfirst
