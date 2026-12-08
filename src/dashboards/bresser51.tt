@@ -1,7 +1,64 @@
+# WARNING: This is a generated file -- DO NOT EDIT   -*- hass -*-
 # Bresser 5-in-1 Weerstation            -*- hass -*-
+
+[%-
+
+droot = "bresser51";
+
+# The term 'section' is heavily overused and abused.
+
+BLOCK section;
+  DEFAULT columns = [];
+  ind = PROCESS get_indent.tt indent = indent;
+  "title: "; name; "\n";
+  ind; "path: "; name.lower; "\n";
+  ind; "type: sections\n";
+  ind; "max_cols: 3\n";
+  ind; "theme: Classic\n";
+  ind; "sections:\n";
+  "\n";
+  FOR column IN columns;
+    ind; "- "; INCLUDE column cards = column indent = ind.length + 2; "\n";
+  END;
+  IF content.defined && content.length > 0;
+    content.replace("^\\n+","");
+  END;
+END;
+
+BLOCK column;
+  DEFAULT cards = [];
+  DEFAULT indent = 6;
+  ind = PROCESS get_indent.tt indent = indent;
+  "type: grid\n";
+  ind; "cards:\n";
+  FOR card IN cards;
+    ind; "  - !include ";
+    IF !card.search("/"); droot _ "/"; END;
+    card; ".yaml\n";
+  END;
+  IF content.defined && content.length > 0;
+    content.replace("^\\n+","") | indent(2);
+  END;
+END;
+-%]
 
 title: Weerstation
 views:
+
+  - [% WRAPPER section name = "Weerstation"
+               columns = [ [ "overzicht/weerstation" "temphum" ],
+                           [ ],
+                           [ ] ]
+               %]
+    [% END -%]
+
+  - [% WRAPPER section name = "Neerslag"
+               columns = [ [ ],
+                           [ ],
+                           [ ] ]
+               %]
+    [% END -%]
+
   - title: Weerstation
     cards:
       - type: vertical-stack
@@ -43,6 +100,7 @@ views:
           - entity: sensor.bresser51_time
             name: Tijdstip
             format: datetime
+
       - type: custom:mushroom-template-card
         entity: binary_sensor.bresser51_battery
         primary: Batterij
@@ -88,6 +146,7 @@ views:
 
       - type: vertical-stack
         cards:
+
           - type: entities
             title: Neerslag
             entities:
@@ -115,6 +174,7 @@ views:
                 name: 168 uur waarde
               - entity: sensor.bresser51_rain_offset
                 name: Offset
+
           - type: custom:mini-graph-card
             hours_to_show: 168
             graph: line
@@ -129,6 +189,7 @@ views:
             
       - type: vertical-stack
         cards:
+
           - type: entities
             entities:
               - entity: sensor.knmi_weather_forecast
@@ -154,6 +215,7 @@ views:
               - entity: binary_sensor.knmi_warning
                 name: Waarschuwing
             title: KNMI
+
           - type: conditional
             conditions:
               - entity: binary_sensor.knmi_warning
@@ -164,37 +226,15 @@ views:
                   {{ state_attr("binary_sensor.knmi_warning","description") }}
               name: Waarschuwing
               title: Waarschuwing
+
           - type: weather-forecast
             entity: weather.knmi_home
             show_forecast: true
 
-
-      # - type: vertical-stack
-      #   title: Neerslag
-      #   cards:
-      #     - type: statistics-graph
-      #       chart_type: bar
-      #       period: day
-      #       entities:
-      #         - sensor.bresser51_rain
-      #       stat_types:
-      #         - change
-      #       days_to_show: 15
-      #       hide_legend: true
-
-      #     - type: statistics-graph
-      #       chart_type: bar
-      #       period: hour
-      #       entities:
-      #         - sensor.bresser51_rain
-      #       stat_types:
-      #         - change
-      #       days_to_show: 1
-      #       hide_legend: true
-
       - type: vertical-stack
         title: Neerslag
         cards:
+
           - type: custom:statistics-graph-chart-card
             card_header: null
             show_x_ticks: true
@@ -252,8 +292,10 @@ views:
   - type: panel
     title: Neerslag
     cards:
+
     - type: vertical-stack
       cards:
+
       - type: custom:statistics-graph-chart-card
         card_header: Neerslag (mm)
         card_background_color: '#f6f5f4'
@@ -296,8 +338,10 @@ views:
             show_state: false
             gradient: false
         annotations: []
+
       - type: horizontal-stack
         cards:
+
           - type: custom:statistics-graph-chart-card
             card_header: 24 uur (mm)
             time_zone: local
@@ -324,6 +368,7 @@ views:
                 graph_type: bar
                 show_state: false
                 gradient: false
+
           - type: entities
             entities:
               - entity: sensor.bresser51_rain
@@ -338,6 +383,7 @@ views:
                 icon: mdi:weather-rainy
               - entity: sensor.bresser51_rain_24h
                 name: Laatste 24 uur
+
           - type: entities
             entities:
               - entity: sensor.bresser51_rain_stats_weekly

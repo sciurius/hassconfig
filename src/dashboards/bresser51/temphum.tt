@@ -1,0 +1,81 @@
+# Dashboard: Weerstation - TempHum      -*- hass -*-
+# WARNING: This is a generated file -- DO NOT EDIT
+
+[% device              = "bresser51";
+   sensor_temperature = "sensor." _ device _ "_temperature";
+   sensor_humidity    = "sensor." _ device _ "_humidity";
+   sensor_pressure    = "sensor.knmi_pressure";
+
+BLOCK tile_mgc;
+  ind = PROCESS get_indent.tt indent = indent;
+  PROCESS tile_card.tt
+          name   = name
+          entity = entity
+          indent = ind.length;
+  "features:\n";
+  ind; "  - type: custom:mini-graph-card\n";
+  ind = ind _ "    ";
+  ind; "name: \""; name; "\"\n";
+  ind; "entities:\n";
+  ind; "  - entity: \""; entity; "\"\n";
+  ind; "hours_to_show: 24\n";
+  ind; "graph: line\n";
+  ind; "line_width: 3\n";
+  ind; "points_per_hour: 1\n";
+  ind; "hour24: true\n";
+  ind; "font_size: 60\n";
+  ind; "height: 60\n";
+  ind; "group: true\n";
+  ind; "show:\n";
+  ind; "  state: false\n";
+  ind; "  labels: false\n";
+  ind; "  points: false\n";
+  ind; "  name: false\n";
+  ind; "  icon: false\n";
+  ind; "  icon_adaptive_color: true\n";
+  ind; "tap_action:\n";
+  ind; "  action: more-info\n";
+
+  IF thresholds;
+    ind; "color_thresholds:\n";
+    ind; "  - value: "; thresholds.0 - 0.5; "\n";
+    ind; "    color: \""; thresholds.1; "\"\n";
+    ind; "  - value: "; thresholds.0 + 0.5; "\n";
+    ind; "    color: \""; thresholds.2; "\"\n";
+  END;
+
+  IF content.defined && content.length > 0;
+    content.replace("^\\n+","") |indent(4);
+  END;
+END;
+
+-%]
+
+[% INCLUDE section.tt
+       name     = "Weerstation"
+       icon     = "weather-partly-rainy"
+       entity   = device
+       columns  = 1
+       %]
+
+       - [% WRAPPER tile_mgc
+                    name       = "Temperatuur"
+                    entity     = sensor_temperature
+                    thresholds = [ 0, "#8080ff", "#ffa500" ]
+                    %]
+         [% END -%]
+
+       - [% WRAPPER tile_mgc
+                    name       = "Vochtigheid"
+                    entity     = sensor_humidity
+                    thresholds = [ 60, "#8080ff", "#ffa500" ]
+                    %]
+         [% END -%]
+
+       - [% WRAPPER tile_mgc
+                    name       = "Luchtdruk"
+                    entity     = sensor_pressure
+                    thresholds = [ 1000, "#8080ff", "#ffa500" ]
+                    %]
+         [% END -%]
+
