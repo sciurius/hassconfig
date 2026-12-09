@@ -10,8 +10,27 @@
    %]
 
       - [% WRAPPER tile_card.tt
+                   entity = "sensor.uit"
+                   icon   = "mdi:desk-lamp-on"
+                   name   = "Desk"
+                   %]
+        hide_state: true
+        vertical: false
+        features_position: inline
+        features:
+          - type: custom:service-call
+            entries:
+              - [% PROCESS rfsend icon = "power"                rf = "FEA4" %]
+              - [% PROCESS rfsend icon = "auto-mode"            rf = "FDA3" %]
+              - [% PROCESS rfsend icon = "plus-circle-outline"  rf = "FBA1" %]
+              - [% PROCESS rfsend icon = "minus-circle-outline" rf = "F79D" %]
+              - [% PROCESS rfsend icon = "camera-timer"         rf = "EF95" %]
+        [% END %]
+
+      - [% WRAPPER tile_card.tt
                    entity = "vacuum.irmby"
                    name   = "Irmby"
+                   icon   = "mdi:robot-vacuum"
                    %]
         [% END -%]
 
@@ -49,3 +68,21 @@
               - entity: sensor.irmby_battery_level
                 name: accu
                 hide_if: 100
+
+[%- BLOCK rfsend -%]
+type: button
+  [%- FILTER indent(14) %]
+  icon: mdi:[% icon %]
+  tap_action:
+    action: perform-action
+    perform_action: mqtt.publish
+    target: {}
+    data:
+      evaluate_payload: false
+      qos: '0'
+      retain: false
+      topic: cmnd/tasm01/rfsend
+      payload: '{"Data":"0xFFFF[% rf %]","Bits":32,"Protocol":17,"Pulse":542}'
+  [% END -%]
+[% END -%]
+      
