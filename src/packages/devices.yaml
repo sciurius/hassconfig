@@ -12,6 +12,9 @@ light:
       - light.woonkamer_totem
       - light.woonkamer_heks
       - light.woonkamer_tafel
+      - light.woonkamer_hoekverlichting
+      - light.woonkamer_beeldjes
+      - light.woonkamer_haard
       
   - name: Woonkamer Wand
     platform: group
