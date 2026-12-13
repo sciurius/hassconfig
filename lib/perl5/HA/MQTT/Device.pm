@@ -108,7 +108,7 @@ sub add_sensor {
 
     my @req = qw( name );
     my @opt = qw( friendly_name unique_id
-		  unit_of_measurement device_class
+		  unit_of_measurement device_class state_class
 		  topic value value_template
 		  state_topic json_attributes_topic
 		  availability_topic payload_available payload_not_available
@@ -330,7 +330,7 @@ sub generate {
 
 	for ( qw( device_class unit_of_measurement icon min max
 		  command_topic options payload_on payload_off
-		  json_attributes_topic
+		  json_attributes_topic state_class
 	       ) ) {
 	    next unless defined $d->{$_};
 	    $pl->{$_} = $d->{$_};
