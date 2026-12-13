@@ -1,0 +1,82 @@
+# Dashboard: Weerstation - KNMI      -*- hass -*-
+# WARNING: This is a generated file -- DO NOT EDIT
+
+[% INCLUDE section.tt
+       name     = "KNMI"
+       icon     = "weather-partly-rainy"
+       entity   = "bresser51"
+       temperature_entity = "sensor.knmi_temperature"
+       humidity_entity = "sensor.knmi_humidity"
+       %]
+
+       - type: weather-forecast
+         entity: weather.knmi_home
+         show_forecast: true
+
+       - type: markdown
+         content: >-
+           {{ states("sensor.knmi_weather_forecast") }}
+
+       - [% WRAPPER tile_card.tt
+                    entity = "sensor.knmi_temperature"
+                    name   = "Temperatuur"
+                    %]
+         [% END -%]
+
+       - [% WRAPPER tile_card.tt
+                    entity = "sensor.knmi_humidity"
+                    name   = "Vochtigheid"
+                    %]
+         [% END -%]
+
+       - [% WRAPPER tile_card.tt
+                    entity = "sensor.knmi_pressure"
+                    name   = "Luchtdruk"
+                    %]
+         [% END -%]
+
+       - [% WRAPPER mt_card.tt
+                    entity = "sensor.knmi_wind_speed"
+                    name   = "Windsnelheid"
+                    icon   = "mdi:weather-windy"
+                    %]
+         color: >-
+           {% if states("sensor.knmi_wind_speed")|int > 0 %}
+           [% dash.col.default %]
+           {% else %}
+           [% dash.col.inactive %]
+           {% endif %}
+         secondary: >-
+           {% if is_state("input_boolean.knmi_wind_speed_kmh","on") %}
+           {{ states("sensor.knmi_wind_speed_kmh") }} km/h
+           {% else %}
+           {{ states("sensor.knmi_wind_speed") }} m/s
+           {% endif %}
+         hold_action:
+           action: perform-action
+           perform_action: input_boolean.toggle
+           target:
+             entity_id: input_boolean.knmi_wind_speed_kmh
+           
+         [% END -%]
+
+       - [% WRAPPER mt_card.tt
+                    entity = "sensor.knmi_wind_bearing"
+                    name   = "Windrichting"
+                    icon   = "mdi:compass-rose"
+                    color  = dash.col.default
+                    %]
+         secondary: >-
+           {{ states("sensor.knmi_wind_direction_name") }}
+           {{ states("sensor.knmi_wind_bearing") }}°
+         [% END -%]
+
+       - type: conditional
+         conditions:
+           - entity: binary_sensor.knmi_warning
+             state: "on"
+         card:
+           type: markdown
+           content: >-
+               {{ state_attr("binary_sensor.knmi_warning","description") }}
+           title: Waarschuwing

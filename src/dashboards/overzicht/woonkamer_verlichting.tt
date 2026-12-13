@@ -22,6 +22,30 @@
                    %]
         [% END %]
 
+      - [% WRAPPER switching_meter.tt
+                   name    = "Haard"
+                   sensor  = "woonkamer_haard"
+                   icon    = "fireplace"
+                   visible = "available"
+                   %]
+        [% END %]
+
+      - [% WRAPPER switching_meter.tt
+                   name    = "Zithoek"
+                   sensor  = "woonkamer_hoekverlichting"
+                   icon    = "led-strip"
+                   visible = "available"
+                   %]
+        [% END %]
+
+      - [% WRAPPER switching_meter.tt
+                   name    = "Beeldjes"
+                   sensor  = "woonkamer_beeldjes"
+                   icon    = "led-strip"
+                   visible = "available"
+                   %]
+        [% END %]
+
       - [% WRAPPER tile_card.tt
                    entity = "light.woonkamer_hoek"
                    name   = "Hoek"
