@@ -52,7 +52,10 @@ template:
         {% set names = "N NNO NO ONO O OZO ZO ZZO Z ZZW ZW WZW W WNW NW NNW N".split() %}
         {{ names[((state_attr('weather.knmi_home', 'wind_bearing')|int) / 22)|int] }}
       icon: mdi:compass-rose
-      
+
+input_boolean:
+  knmi_wind_speed_kmh:
+    name: KNMI Wind Speed in km/h
       
 logbook:
   exclude:
