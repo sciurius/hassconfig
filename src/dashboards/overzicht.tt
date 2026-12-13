@@ -107,6 +107,12 @@ views:
                %]
     [% END -%]
 
+  - type: panel
+    title: Verwarming
+    path: verwarming
+    cards:
+      - !include overzicht/verwarming.yaml
+
   - [% WRAPPER section name = "Energie" %]
     - [% WRAPPER column %]
       - type: energy-distribution

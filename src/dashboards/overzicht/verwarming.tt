@@ -1,0 +1,85 @@
+# Dashboard: Overzicht -- Verwarming       -*- hass -*-
+# WARNING: This is a generated file -- DO NOT EDIT
+
+[% INCLUDE section.tt
+       name     = "Verwarming"
+       icon     = "heating-coil"
+       badges   = []
+       columns  = 1
+       %]
+
+      - type: custom:statistics-graph-chart-card
+
+        show_legend: true
+        show_x_ticks: true
+        show_y_ticks: true
+
+        show_interval_picker: true
+        interval_picker_position: right
+        interval_options: [ "24H", "7D" ]
+        date_picker_modes: [ "day", "week", "month" ]
+
+        points_per_hour: 30
+        tooltip_match_axis: false
+        tooltip_order: default
+        height: 400
+        fullscreen_button: true
+
+        y_axis_decimals: 0
+        x_grid_style: dashed
+        x_grid_color: var(--indigo-color)
+        x_grid_opacity: 0.3
+        y_grid_style: dashed
+        y_grid_color: var(--deep-purple-color)
+        y_grid_opacity: 0.3
+        lower_bound_secondary: '0'
+        upper_bound_secondary: '1'
+
+        entities:
+
+          - entity: sensor.bresser51_temperature
+            statistic_id: null
+            name: Buitentemp
+            color: '#378ADD'
+            show_fill: false
+            show_state: false
+            line_width: 1.5
+
+          - entity: sensor.bresser51_wind_chill
+            statistic_id: null
+            color: '#2ecc71'
+            name: Voelt als
+            show_fill: false
+            show_state: false
+            line_width: 1.5
+            points_per_hour: 4
+
+          - entity: sensor.thermostat_setting
+            statistic_id: null
+            name: Instelling
+            color: '#f6d32d'
+            show_fill: false
+            smooth: false
+            show_state: false
+            graph_type: step
+
+          - entity: sensor.thermostat_hc1_currtemp
+            statistic_id: null
+            name: Binnentemp
+            color: '#ed333b'
+            show_fill: false
+            show_state: false
+            line_width: 1.5
+
+          - entity: binary_sensor.boiler_heating_active
+            statistic_id: null
+            name: Verwarming
+            color: '#f6d32d'
+            show_extrema: never
+            smooth: false
+            show_state: false
+            graph_type: step
+            y_axis: secondary
+            show_line: false
+            gradient: false
+            aggregate_func: first
