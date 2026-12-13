@@ -25,7 +25,7 @@
               - [% PROCESS rfsend icon = "plus-circle-outline"  rf = "FBA1" %]
               - [% PROCESS rfsend icon = "minus-circle-outline" rf = "F79D" %]
               - [% PROCESS rfsend icon = "camera-timer"         rf = "EF95" %]
-        [% END %]
+        [% END -%]
 
       - [% WRAPPER tile_card.tt
                    entity = "vacuum.irmby"
@@ -34,40 +34,21 @@
                    %]
         [% END -%]
 
-      - type: entities
-        title: Overig
-        state_color: true
-        show_header_toggle: true
-
-        entities:
-
-          - type: custom:paper-buttons-row
-            base_config:
-              icon: mdi:bell-ring-outline
-              layout: name
-        #     tap_action: cannot be templated yet
-        #     https://github.com/jcwillox/lovelace-paper-buttons-row/issues/74
-
-            buttons: [
-        [% FOREACH bell IN [ "Für Elise", "Big Ben", "Ding Dong 1", "Ding Dong 2" ] %]
-              { name: "[% bell.dquote %]",
-                layout: [% IF loop.first %] icon|name [% ELSE %] name [% END %],
-                tap_action: {
-                  action: call-service,
-                  service: script.rfbridge_chime,
-                  service_data: { chime: [% 1 + loop.index %] }
-              } }
-              [%- "," UNLESS loop.last %]
-        [% END %]
-            ]
-
-          - type: custom:multiple-entity-row
-            name: Irmby
-            entity: vacuum.irmby
-            entities:
-              - entity: sensor.irmby_battery_level
-                name: accu
-                hide_if: 100
+      - [% WRAPPER tile_card.tt
+                   entity = "input_select.doorbell_mode"
+                   icon   = "mdi:bell-ring-outline"
+                   name   = "Deurbel"
+                   %]
+        vertical: false
+        features:
+          - type: custom:service-call
+            entries:
+               [% FOREACH bell IN [ "Für Elise", "Big Ben",
+                                  "DingDing", "DingDong" ];
+               "\n              - ";
+               PROCESS rfbell name = bell index = 1 + loop.index;
+               END -%]
+        [% END -%]
 
 [%- BLOCK rfsend -%]
 type: button
@@ -84,5 +65,17 @@ type: button
       topic: cmnd/tasm01/rfsend
       payload: '{"Data":"0xFFFF[% rf %]","Bits":32,"Protocol":17,"Pulse":542}'
   [% END -%]
+[% END -%]
+      
+[%- BLOCK rfbell -%]
+type: button
+  [%- FILTER indent(14) %]
+  label: [% name %]
+  tap_action:
+    action: perform-action
+    perform_action: script.rfbridge_chime
+    data:
+      chime: [% index %]
+  [%- END -%]
 [% END -%]
       
